@@ -1,13 +1,13 @@
-appId: com.electron.app
-productName: my-app
+appId: com.sweet.app
+productName: apiDoc
+asar: false
 directories:
+  output: dist-release
   buildResources: build
 files:
-  - '!**/.vscode/*'
-  - '!src/*'
-  - '!electron.vite.config.{js,ts,mjs,cjs}'
-  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
-  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+  - out
+  - build
+  - resources
 asarUnpack:
   - resources/**
 win:
