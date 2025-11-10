@@ -1,0 +1,64 @@
+{
+  "appId": "com.sweet.app",
+  "productName": "apiDoc",
+  "asar": false,
+  "directories": {
+    "output": "dist-release",
+    "buildResources": "build"
+  },
+  "files": [
+    "out",
+    "build",
+    "resources",
+    "!node_modules/**/*"
+  ],
+  "asarUnpack": [
+    "resources/**",
+    "bundled-deps/node_modules/**/*"
+  ],
+  "win": {
+    
+    "extraResources": {
+      "from": "bundled-deps/node_modules",
+      "to": "node_modules"
+
+    }
+  },
+  "nsis": {
+    "artifactName": "${name}-${version}-setup.${ext}",
+    "shortcutName": "${productName}",
+    "uninstallDisplayName": "${productName}",
+    "createDesktopShortcut": "always"
+  },
+  "mac": {
+    "entitlementsInherit": "build/entitlements.mac.plist",
+    "extendInfo": {
+      "NSDocumentsFolderUsageDescription": "Application requests access to the user's Documents folder.",
+      "NSDownloadsFolderUsageDescription": "Application requests access to the user's Downloads folder."
+    },
+    "notarize": false
+  },
+  "dmg": {
+    "artifactName": "${name}-${version}.${ext}"
+  },
+  "linux": {
+    "target": [
+      "AppImage",
+      "snap",
+      "deb"
+    ],
+    "maintainer": "electronjs.org",
+    "category": "Utility"
+  },
+  "appImage": {
+    "artifactName": "${name}-${version}.${ext}"
+  },
+  "npmRebuild": false,
+  "publish": {
+    "provider": "generic",
+    "url": "https://example.com/auto-updates"
+  },
+  "electronDownload": {
+    "mirror": "https://npmmirror.com/mirrors/electron/"
+  }
+}
