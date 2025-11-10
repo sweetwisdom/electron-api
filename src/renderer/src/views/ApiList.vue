@@ -92,6 +92,7 @@
           v-model:selectedKeys="selectedKeys"
           row-key="id"
           @row-click="handleRowClick"
+          :row-selection="rowSelection"
         >
           <template #method="{ record }">
             <a-tag :color="getMethodColor(record.method)">
@@ -106,7 +107,7 @@
               <a-button type="text" size="mini" @click.stop="handleEdit(record.id)">
                 编辑
               </a-button>
-              <a-popconfirm content="确定要删除这个接口吗？" @ok="handleDelete(record.id)">
+              <a-popconfirm @click.stop content="确定要删除这个接口吗？" @ok="handleDelete(record.id)">
                 <a-button type="text" size="mini" status="danger">删除</a-button>
               </a-popconfirm>
             </a-space>
@@ -118,7 +119,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed ,reactive} from 'vue'
 import { Message } from '@arco-design/web-vue'
 import { IconDownload } from '@arco-design/web-vue/es/icon'
 import { useApiStore } from '../stores/api.js'
@@ -128,7 +129,11 @@ import { generateMarkdown, generateFilename, EXPORT_FIELDS } from '../services/m
 
 const apiStore = useApiStore()
 const projectStore = useProjectStore()
-
+const rowSelection = reactive({
+      type: 'checkbox',
+      showCheckedAll: true,
+      onlyCurrent: false,
+    });
 const searchName = ref('')
 const filterMethod = ref(null)
 const selectedKeys = ref([])

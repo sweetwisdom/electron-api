@@ -16,12 +16,13 @@
     </div>
 
     <div class="project-list-content">
-      <a-spin :loading="projectStore.loading">
-        <a-list :data="filteredProjects">
+      <a-spin :loading="projectStore.loading" style="width: 100%;">
+        <a-list :data="filteredProjects" >
           <template #item="{ item }">
             <a-list-item
               :class="{ 'project-item-active': item.id === projectStore.currentProjectId }"
               @click="handleSelectProject(item.id)"
+              style="width: 100%;"
             >
               <a-list-item-meta>
                 <template #title>
@@ -204,6 +205,8 @@ onMounted(async () => {
 .project-list-content {
   flex: 1;
   overflow-y: auto;
+width: 100%;
+
 }
 
 .project-item-active {
