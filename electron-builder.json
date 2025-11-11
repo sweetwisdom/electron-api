@@ -6,22 +6,15 @@
     "output": "dist-release",
     "buildResources": "build"
   },
-  "files": [
-    "out",
-    "build",
-    "resources",
-    "!node_modules/**/*"
-  ],
-  "asarUnpack": [
-    "resources/**",
-    "bundled-deps/node_modules/**/*"
-  ],
+  "files": ["out/main/**", "out/preload/**", "out/renderer/**", "!node_modules/**/*"],
+  "extraMetadata": {
+    "main": "out/main/index.js"
+  },
+  "asarUnpack": ["resources/**", "node_modules/**/*"],
   "win": {
-    
     "extraResources": {
-      "from": "bundled-deps/node_modules",
+      "from": "src/main/node_modules",
       "to": "node_modules"
-
     }
   },
   "nsis": {
@@ -42,11 +35,7 @@
     "artifactName": "${name}-${version}.${ext}"
   },
   "linux": {
-    "target": [
-      "AppImage",
-      "snap",
-      "deb"
-    ],
+    "target": ["AppImage", "snap", "deb"],
     "maintainer": "electronjs.org",
     "category": "Utility"
   },
