@@ -342,17 +342,43 @@ function handleExportCancel() {
 <style scoped>
 .api-list {
   height: 100%;
+  width: 100%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
 .api-list-header {
+  flex-shrink: 0;
   margin-bottom: 16px;
 }
 
 .api-list-content {
   flex: 1;
+  min-height: 0;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 确保表格容器不会溢出 */
+.api-list-content :deep(.arco-spin) {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.api-list-content :deep(.arco-table-container) {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+
+.api-list-content :deep(.arco-table) {
+  width: 100%;
+  table-layout: auto;
 }
 </style>
 

@@ -1,7 +1,7 @@
 <template>
-  <a-layout class="app-layout">
+  <div class="app-layout">
     <!-- 顶部状态栏 -->
-    <a-layout-header class="app-header">
+    <header class="app-header">
       <div class="header-content">
         <h2 class="app-title">接口文档工具</h2>
         <div class="header-actions">
@@ -29,20 +29,21 @@
           </a-space>
         </div>
       </div>
-    </a-layout-header>
+    </header>
 
-    <a-layout>
+    <!-- 主体内容区 -->
+    <div class="app-body">
       <!-- 左侧项目列表 -->
-      <a-layout-sider :width="280" class="app-sider">
+      <aside class="app-sider">
         <ProjectList />
-      </a-layout-sider>
+      </aside>
 
       <!-- 右侧主内容区 -->
-      <a-layout-content class="app-content">
+      <main class="app-content">
         <ApiList />
-      </a-layout-content>
-    </a-layout>
-  </a-layout>
+      </main>
+    </div>
+  </div>
 
   <!-- 接口详情抽屉 -->
   <ApiDetail />
@@ -84,7 +85,7 @@ function extractTypeNameFromPath(path, fallbackName) {
     const cleanSegment = lastSegment
       .replace(/[:{}]/g, '')
       .replace(/[^a-zA-Z0-9]/g, '')
-    
+
     if (cleanSegment) {
       // 转换为 PascalCase
       return cleanSegment
@@ -283,13 +284,15 @@ onUnmounted(() => {
 
 <style scoped>
 .app-layout {
-
-
+  display: flex;
+  flex-direction: column;
   height: 100vh;
+  width: 100vw;
   overflow: hidden;
 }
 
 .app-header {
+  flex-shrink: 0;
   background: var(--color-bg-2);
   border-bottom: 1px solid var(--color-border);
   padding: 0 20px;
@@ -301,6 +304,7 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  height: 100%;
 }
 
 .app-title {
@@ -319,15 +323,28 @@ onUnmounted(() => {
   font-size: 12px;
 }
 
+.app-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
 .app-sider {
+  flex-shrink: 0;
+  width: 280px;
   background: var(--color-bg-1);
   border-right: 1px solid var(--color-border);
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .app-content {
+  flex: 1;
+  min-width: 0;
   background: var(--color-bg-1);
-  overflow-y: auto;
-  padding: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 </style>

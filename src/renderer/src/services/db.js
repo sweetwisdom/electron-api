@@ -221,9 +221,9 @@ export async function createApi(apiData) {
     responseType: apiData.responseType || '',
     tags: apiData.tags || [],
     description: apiData.description || '',
-    createdAt: now,
-    updatedAt: now,
-    callCount: 1
+    createdAt: apiData.createdAt || now,
+    updatedAt: apiData.updatedAt || now,
+    callCount: apiData.callCount !== undefined ? apiData.callCount : 1
   }
   await db.add('apis', api)
   return api.id

@@ -1,12 +1,12 @@
 {
   "appId": "com.sweet.app",
   "productName": "apiDoc",
-  "asar": false,
+  "asar": true,
   "directories": {
     "output": "dist-release",
     "buildResources": "build"
   },
-  "files": ["out/main/**", "out/preload/**", "out/renderer/**", "!node_modules/**/*"],
+  "files": ["out", "resources", "!node_modules/**/*"],
   "extraMetadata": {
     "main": "out/main/index.js"
   },
