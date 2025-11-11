@@ -6,17 +6,8 @@
         <span class="title-count" v-if="projectStore.projects.length > 0">
           ({{ projectStore.projects.length }})
         </span>
-      </div>
-      <div class="header-actions">
-        <a-input-search
-          size="small"
-          v-model="searchText"
-          placeholder="搜索项目"
-          allow-clear
-          class="search-input"
-          @search="handleSearch"
-        />
-        <a-dropdown @select="handleMenuAction">
+        <div style="flex:1;text-align: right;">
+           <a-dropdown @select="handleMenuAction">
           <a-button size="small" class="menu-btn">
             <template #icon>
               <IconMore />
@@ -43,6 +34,18 @@
             </a-doption>
           </template>
         </a-dropdown>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a-input-search
+          size="small"
+          v-model="searchText"
+          placeholder="搜索项目"
+          allow-clear
+          class="search-input"
+          @search="handleSearch"
+        />
+
         <a-button size="small" type="primary" class="create-btn" @click="handleCreateProject">
           <template #icon>
             <IconPlus />
@@ -54,14 +57,14 @@
 
     <div class="project-list-content">
       <a-spin :loading="projectStore.loading" style="width: 100%;">
-        <a-list :data="filteredProjects" >
+        <a-list :data="filteredProjects">
           <template #item="{ item }">
             <a-list-item
               :class="{ 'project-item-active': item.id === projectStore.currentProjectId }"
               class="project-item"
               @click="handleSelectProject(item.id)"
             >
-              <a-list-item-meta style="width: 100%;">
+              <a-list-item-meta>
                 <template #title>
                   <div class="project-title">
                     <span>{{ item.name }}</span>
@@ -123,7 +126,13 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import { Message, Modal } from '@arco-design/web-vue'
-import { IconPlus, IconMore, IconRefresh, IconDownload, IconUpload } from '@arco-design/web-vue/es/icon'
+import {
+  IconPlus,
+  IconMore,
+  IconRefresh,
+  IconDownload,
+  IconUpload
+} from '@arco-design/web-vue/es/icon'
 import { useProjectStore } from '../stores/project.js'
 import { useApiStore } from '../stores/api.js'
 import { formatTime } from '../utils/time.js'
@@ -529,5 +538,7 @@ onMounted(async () => {
   font-size: 12px;
   color: var(--color-text-3);
 }
+::v-deep .arco-list-item-meta-content {
+  flex: 1;
+}
 </style>
-

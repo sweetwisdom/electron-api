@@ -104,9 +104,9 @@
               <a-button type="text" size="mini" @click.stop="handleViewDetail(record.id)">
                 查看
               </a-button>
-              <a-button type="text" size="mini" @click.stop="handleEdit(record.id)">
+              <!-- <a-button type="text" size="mini" @click.stop="handleEdit(record.id)">
                 编辑
-              </a-button>
+              </a-button> -->
               <a-popconfirm @click.stop content="确定要删除这个接口吗？" @ok="handleDelete(record.id)">
                 <a-button type="text" size="mini" status="danger">删除</a-button>
               </a-popconfirm>
