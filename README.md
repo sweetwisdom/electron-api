@@ -15,12 +15,11 @@
 
 ![5aabf12f384a43abc702312368c99b05](.imgs/5aabf12f384a43abc702312368c99b05.png)
 
-<div style="display: grid; grid-template-columns: repeat(4, 1fr);grid-template-rows: auto;">
-      <img src=".imgs/image-20251111112142014.png" alt="" />
-      <img src=".imgs/image-20251111111158623.png" alt="" />
-      <img src=".imgs/image-20251111111214302.png" alt="" />
-      <img src=".imgs/image-20251111111311422.png" alt="" />
-    </div>
+
+
+| ![](.imgs/image-20251111112142014.png) | ![](.imgs/image-20251111111158623.png) | ![](.imgs/image-20251111111214302.png) | ![](.imgs/image-20251111111311422.png) |
+|----------------------------------------|----------------------------------------|----------------------------------------|----------------------------------------|
+
 
 ---
 
