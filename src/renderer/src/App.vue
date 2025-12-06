@@ -26,6 +26,7 @@
             >
               停止服务
             </a-button>
+            <StartApp />
           </a-space>
         </div>
       </div>
@@ -59,6 +60,7 @@ import { useProjectStore } from './stores/project.js'
 import { useApiStore } from './stores/api.js'
 import { extractBaseUrl, extractPathname } from './utils/url.js'
 import { jsonToTsType } from './services/typeGenerator.js'
+import StartApp from './components/StartApp.vue'
 
 const projectStore = useProjectStore()
 const apiStore = useApiStore()

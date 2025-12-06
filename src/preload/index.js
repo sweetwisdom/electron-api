@@ -26,6 +26,26 @@ const api = {
   onApiReceived: (callback) => {
     ipcRenderer.on('api:received', (event, data) => callback(data))
     return () => ipcRenderer.removeAllListeners('api:received')
+  },
+
+  // 应用启动和工具条
+  app: {
+    start: (appPath) => ipcRenderer.invoke('app:start', appPath),
+    getWindowBounds: () => ipcRenderer.invoke('app:getWindowBounds'),
+    createToolbar: () => ipcRenderer.invoke('app:createToolbar'),
+    updateToolbarPosition: () => ipcRenderer.invoke('app:updateToolbarPosition'),
+    closeToolbar: () => ipcRenderer.invoke('app:closeToolbar'),
+    onWindowPositionChange: (callback) => {
+      // 通过定时器模拟位置变化事件
+      const interval = setInterval(() => {
+        ipcRenderer.invoke('app:getWindowBounds').then((result) => {
+          if (result.success) {
+            callback(result.bounds)
+          }
+        })
+      }, 100)
+      return () => clearInterval(interval)
+    }
   }
 }
 

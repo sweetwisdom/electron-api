@@ -17,6 +17,9 @@
     "build:mac": "npm run build && electron-builder --mac",
     "build:linux": "npm run build && electron-builder --linux"
   },
+  "dependencies": {
+    "node-window-manager": "^2.2.4"
+  },
   "devDependencies": {
     "@arco-design/web-vue": "^2.57.0",
     "@electron-toolkit/preload": "^3.0.2",
